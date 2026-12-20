@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Portfolio of Chime Divine, a software engineering student at Veritas University, Abuja. Hackathons, Python and blockchain projects.">
+<title>Chime Divine - Software engineering student</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root {
+  --bg: #F2F5F1;
+  --surface: #E8EDE6;
+  --ink: #0F1D17;
+  --muted: #4A5C53;
+  --line: #C8D2CA;
+  --shadow: rgba(15, 29, 23, 0.28);
+  --accent: #1F3FE0;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shadow: rgba(0, 0, 0, 0.6);
+    --bg: #0C1511; --surface: #13201A; --ink: #E7EFE9; --muted: #9BAEA3; --line: #263F33; --accent: #8196FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --shadow: rgba(0, 0, 0, 0.6);
+  --bg: #0C1511; --surface: #13201A; --ink: #E7EFE9; --muted: #9BAEA3; --line: #263F33; --accent: #8196FF;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.05; }
+p { margin: 0; }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+
+/* Hero */
+.hero { padding-block: 3.5rem 3rem; }
+.name {
+  font-size: clamp(3.6rem, 15vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+.name .line { display: block; white-space: nowrap; }
+.name .ch { display: inline-block; transform-origin: 50% 85%; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 2.5rem 3.5rem;
+  margin-top: 2.5rem;
+  align-items: start;
+}
+.lede { font-size: 1.25rem; line-height: 1.5; max-width: 34rem; }
+.facts { margin-top: 1.75rem; display: grid; gap: 0.35rem; max-width: 28rem; }
+.facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; }
+.facts dt { color: var(--muted); }
+.facts dd { font-weight: 500; }
+
+.path {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.25rem 1.35rem 1.4rem;
+}
+.cmd { font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted); margin-bottom: 1.1rem; }
+.cmd b { color: var(--accent); font-weight: 400; }
+.hops { list-style: none; display: grid; gap: 1.1rem; }
+.hop { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.5rem; padding: 0.4rem 0.6rem; margin: -0.4rem -0.6rem; border-radius: 8px; transform-origin: left center; }
+.hop-n { font-family: var(--font-mono); font-size: 0.9375rem; color: var(--accent); padding-top: 0.1rem; }
+.hop-name { font-weight: 600; }
+.hop-note { color: var(--muted); font-size: 0.975rem; line-height: 1.5; }
+.hop.next .hop-name, .hop.next .hop-n { opacity: 0.85; }
+.hop.next .hop-n { color: var(--muted); }
+
+/* Sections */
+.block { padding-block: 3.25rem; border-top: 1px solid var(--line); }
+.block-title { font-size: clamp(1.9rem, 5.5vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 2rem; }
+
+.feature { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.25rem 3.5rem; padding: 1rem 0.75rem; margin: -1rem -0.75rem; border-radius: 12px; transform-origin: left center; }
+.feature h3 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+.badge { margin-top: 0.75rem; color: var(--muted); }
+.badge strong { color: var(--ink); font-weight: 600; }
+.feature p + p { margin-top: 0.9rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; padding: 0; list-style: none; }
+.tags li { font-size: 0.8125rem; padding: 0.1rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.more { display: inline-block; margin-top: 1rem; font-weight: 600; }
+
+.rows { list-style: none; }
+.rows { margin-top: -1.2rem; }
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 0.35rem 3rem;
+  padding: 1.6rem 0.75rem;
+  margin-inline: -0.75rem;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+.row + .row::before, .skills div + div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 1px;
+  background: var(--line);
+}
+.row h3 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
+.row .where { color: var(--muted); font-size: 0.95rem; margin-top: 0.3rem; }
+.row p { max-width: 38rem; }
+
+.skills { display: grid; gap: 0; }
+.skills { margin-top: -0.7rem; }
+.skills div { position: relative; display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.25rem 2rem; padding: 0.9rem 0.75rem; margin-inline: -0.75rem; border-radius: 10px; transform-origin: left center; }
+.skills dt { font-weight: 600; }
+.skills dd { color: var(--muted); }
+
+.contact-line { font-family: var(--font-display); font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; max-width: 34rem; text-wrap: balance; }
+.links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-top: 1.75rem; }
+.links a { font-weight: 600; }
+.links .addr { font-weight: 600; user-select: all; }
+.links .soon { color: var(--muted); }
+
+.foot { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+/* Hover and touch behaviour */
+a:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .row:hover, .hop:hover, .skills div:hover, .feature:hover {
+    z-index: 1;
+    background: var(--surface);
+    box-shadow: 0 16px 34px -18px var(--shadow);
+  }
+  .row:hover h3, .feature:hover h3, .skills div:hover dt { color: var(--accent); }
+  .hop:hover .hop-n { color: var(--accent); }
+  .row:hover .tags li, .feature:hover .tags li { border-color: var(--accent); color: var(--accent); }
+  .rows:has(.row:hover) .row:not(:hover),
+  .hops:has(.hop:hover) .hop:not(:hover),
+  .skills:has(div:hover) div:not(:hover) { opacity: 0.55; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .row, .hop, .skills div, .feature, .tags li {
+    transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.26s, box-shadow 0.26s, opacity 0.26s, color 0.26s, border-color 0.26s;
+  }
+  .row h3, .feature h3, .skills dt, .hop-n { transition: color 0.26s; }
+  .name .ch { transition: transform 0.14s ease-out; }
+  .row:hover { transform: scale(1.035); }
+  .hop:hover { transform: scale(1.05); }
+  .skills div:hover { transform: scale(1.03); }
+  .feature:hover { transform: scale(1.025); }
+  .tags li:hover { transform: scale(1.12); }
+}
+@media (hover: none) {
+  .row:active, .hop:active, .skills div:active, .feature:active { background: var(--surface); }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .row, .hop, .skills div, .feature { transition: transform 0.18s ease-out, background-color 0.18s; }
+  .row:active, .hop:active, .skills div:active, .feature:active { transform: scale(1.02); }
+}
+
+@media (max-width: 52rem) {
+  .hero { padding-top: 2.5rem; }
+  .hero-grid, .feature { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .skills div { grid-template-columns: minmax(0, 1fr); }
+  .block { padding-block: 2.5rem; }
+}
+@media (max-width: 26rem) {
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1 class="name" aria-label="Chime Divine"><span class="line">Chime</span><span class="line">Divine</span></h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lede">Software engineering student at Veritas University, Abuja. I build in Python, I'm growing my Java, and I enter hackathons. In November 2026 my team placed 2nd at Hack the Fork Nigeria.</p>
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>Software Engineering, 300 level</dd></div>
+          <div><dt>Based in</dt><dd>Abuja, Nigeria</dd></div>
+        </dl>
+      </div>
+      <section class="path" aria-label="My path so far">
+        <p class="cmd"><b>$</b> traceroute to 2027</p>
+        <ol class="hops">
+          <li class="hop">
+            <span class="hop-n">1</span>
+            <div><p class="hop-name">Veritas University, Abuja</p><p class="hop-note">Software Engineering in the Faculty of Natural and Applied Sciences.</p></div>
+          </li>
+          <li class="hop">
+            <span class="hop-n">2</span>
+            <div><p class="hop-name">HiiT PLC</p><p class="hop-note">Summer internship in networking. Cisco Packet Tracer, SSH, static routing and loopback interfaces.</p></div>
+          </li>
+          <li class="hop">
+            <span class="hop-n">3</span>
+            <div><p class="hop-name">Hack the Fork Nigeria 2026</p><p class="hop-note">2nd place with ProteinMatch.</p></div>
+          </li>
+          <li class="hop next">
+            <span class="hop-n">4</span>
+            <div><p class="hop-name">2027</p><p class="hop-note">More hackathons and competitions, and bigger Python and Java projects.</p></div>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="work">
+    <div class="wrap">
+      <h2 class="block-title">Featured project</h2>
+      <article class="feature">
+        <div>
+          <h3>ProteinMatch</h3>
+          <p class="badge"><strong>2nd place</strong> at Hack the Fork Nigeria 2026, Veritas University</p>
+        </div>
+        <div>
+          <p>ProteinMatch ranks Nigerian protein crops for a meat-alternative product, so a food producer can see which crop fits the job best.</p>
+          <p>Our team built it as a Streamlit app. I led the data and evidence side and presented the results at the hackathon.</p>
+          <ul class="tags"><li>Python</li><li>Streamlit</li><li>Data analysis</li></ul>
+          <a class="more" href="https://github.com/Lotanna-tech/naijaprotein-ai">View the code on GitHub</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2 class="block-title">More projects</h2>
+      <ul class="rows">
+        <li class="row">
+          <div><h3>Transparent NGO donations</h3><p class="where">SEN 381, Blockchain Projects</p></div>
+          <div>
+            <p>A blockchain platform where donors can see their money released to an NGO milestone by milestone. Funds stay in escrow until the work is verified.</p>
+            <ul class="tags"><li>Solidity</li><li>Hardhat</li><li>React</li><li>IPFS</li></ul>
+          </div>
+        </li>
+        <li class="row">
+          <div><h3>Service request platform</h3><p class="where">SEN305, semester project</p></div>
+          <div>
+            <p>A Django platform for logging and tracking service and maintenance requests across an organisation.</p>
+            <ul class="tags"><li>Django</li><li>MySQL</li><li>Git</li></ul>
+          </div>
+        </li>
+        <li class="row">
+          <div><h3>Honesty under pressure</h3><p class="where">AI Alignment Hackathon, December 2026</p></div>
+          <div>
+            <p>A solo entry that tests whether a group of AI agents stays honest when selection pressure rises and oversight is removed.</p>
+            <ul class="tags"><li>Python</li><li>Multi-agent systems</li></ul>
+          </div>
+        </li>
+        <li class="row">
+          <div><h3>KNOVERA</h3><p class="where">HiiT PLC competition, education</p></div>
+          <div>
+            <p>"Learn from where you are." A tutoring platform that tests what you already know, then starts your course at the right level instead of at the beginning.</p>
+            <ul class="tags"><li>Python</li><li>Web</li><li>Adaptive learning</li></ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <h2 class="block-title">Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, Java (building up), JavaScript</dd></div>
+        <div><dt>Web and mobile</dt><dd>Django, React with Vite, React Native, Node.js and Express, Streamlit, HTML and CSS</dd></div>
+        <div><dt>Data and AI</dt><dd>Sentence embeddings, regression, multi-agent experiments</dd></div>
+        <div><dt>Blockchain</dt><dd>Solidity, Hardhat, Sepolia testnet, IPFS</dd></div>
+        <div><dt>Networking</dt><dd>Cisco Packet Tracer, SSH, static routing, CCNA topics</dd></div>
+        <div><dt>Tools</dt><dd>Git and GitHub, Figma, MySQL, Postman, WSL Ubuntu</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <h2 class="block-title">Contact</h2>
+      <p class="contact-line">Open to hackathon teams and freelance projects.</p>
+      <ul class="links" id="links"><li class="soon">Contact links coming soon.</li></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Chime Divine. Last updated December 2026.</div>
+</footer>
+
+<script>
+/* Fill these in and the Contact section shows them. Leave a line empty to hide it. */
+var CONFIG = {
+  github: "https://github.com/DivineChiagozieChime",
+  linkedin: "",
+  email: ""
+};
+(function () {
+  var list = document.getElementById("links");
+  if (!list) return;
+  var items = [];
+  function link(label, href) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = href; a.textContent = label; a.rel = "noopener";
+    li.appendChild(a); return li;
+  }
+  if (CONFIG.github) items.push(link("GitHub", CONFIG.github));
+  if (CONFIG.linkedin) items.push(link("LinkedIn", CONFIG.linkedin));
+  if (CONFIG.email) {
+    var li = document.createElement("li");
+    var s = document.createElement("span");
+    s.className = "addr"; s.textContent = CONFIG.email;
+    li.appendChild(s); items.push(li);
+  }
+  if (!items.length) return;
+  list.textContent = "";
+  items.forEach(function (n) { list.appendChild(n); });
+})();
+</script>
+
+<script>
+/* The name's letters grow as the pointer passes near them. Mouse only, and off when the viewer prefers less motion. */
+(function () {
+  var name = document.querySelector(".name");
+  if (!name) return;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var letters = [];
+  name.querySelectorAll(".line").forEach(function (line) {
+    var text = line.textContent;
+    line.textContent = "";
+    line.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < text.length; i++) {
+      var c = document.createElement("span");
+      c.className = "ch";
+      c.textContent = text.charAt(i);
+      c._line = line;
+      line.appendChild(c);
+      letters.push(c);
+    }
+  });
+  var x = 0, y = 0, active = false, queued = false;
+  function paint() {
+    queued = false;
+    var box = name.getBoundingClientRect();
+    var near = active && x > box.left - 160 && x < box.right + 160 && y > box.top - 160 && y < box.bottom + 160;
+    letters.forEach(function (c) {
+      var scale = 1;
+      if (near) {
+        var lr = c._line.getBoundingClientRect();
+        var r = c.getBoundingClientRect();
+        var dx = x - (r.left + r.width / 2);
+        var dy = y - (lr.top + lr.height / 2);
+        scale = 1 + 0.4 * Math.exp(-(dx * dx + dy * dy) / (2 * 120 * 120));
+      }
+      c.style.transform = scale > 1.005 ? "scale(" + scale.toFixed(3) + ")" : "";
+    });
+  }
+  function queue() {
+    if (!queued) { queued = true; requestAnimationFrame(paint); }
+  }
+  document.addEventListener("pointermove", function (e) {
+    if (!fine.matches || calm.matches || e.pointerType === "touch") return;
+    x = e.clientX; y = e.clientY; active = true; queue();
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", function () { active = false; queue(); });
+})();
+</script>
+</body>
+</html>
